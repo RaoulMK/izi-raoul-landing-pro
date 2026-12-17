@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F2F0E9;
+    color: #1A1A1A;
+    font-family: "Plus Jakarta Sans", "Outfit", sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Global organic grain overlay using inline SVG turbulence at 0.05 opacity */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Magnetic tactile button feeling */
+.btn-magnetic {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-magnetic:hover {
+  transform: scale(1.03);
+}
+
+.btn-magnetic:active {
+  transform: scale(0.98);
+}
+
+.btn-magnetic .btn-slider {
+  position: absolute;
+  inset: 0;
+  transform: translateY(102%);
+  transition: transform 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 0;
+}
+
+.btn-magnetic:hover .btn-slider {
+  transform: translateY(0%);
+}
+
+/* Subtle lift on interactive links */
+.link-lift {
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    color 0.25s ease;
+}
+
+.link-lift:hover {
+  transform: translateY(-1px);
+}
+
+/* Elastic bounce transition for Card 1 Diagnostic Shuffler */
+.shuffler-card {
+  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.55s ease,
+    background-color 0.4s ease;
+}
+
+/* Blinking cursor for Card 2 Typewriter */
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: cursorBlink 0.9s infinite;
+}
+
+/* Slow rotation for Protocol Card 1 SVG */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: slowSpin 28s linear infinite;
+}
+
+.spin-slow-reverse {
+  animation: slowSpin 20s linear infinite reverse;
+}
+
+/* Laser scan for Protocol Card 2 */
+@keyframes laserScan {
+  0% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(180px);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.laser-line {
+  animation: laserScan 3.6s ease-in-out infinite;
+}
+
+/* ECG / Pulse waveform dash animation for Protocol Card 3 */
+@keyframes ecgPulse {
+  0% {
+    stroke-dashoffset: 620;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ecg-path {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: ecgPulse 3.2s linear infinite;
+}
